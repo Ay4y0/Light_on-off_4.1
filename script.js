@@ -40,7 +40,7 @@ async function fetchSchedule() {
             renderGraph('tomorrow', true);
         }
     } catch (error) {
-        console.error('Помилка завантаження:', error);
+        console.error('Ошибка загрузки:', error);
         document.getElementById('timerStatusText').innerText = 'Ошибка сети';
     }
 }
@@ -156,11 +156,11 @@ function startTimerLogic() {
     }
 
     if (isCurrentlyOff) {
-        nextTextEl.innerText = nextEventHour !== null ? `Свет включат в ${timeString}` : 'Чекаємо на графік';
+        nextTextEl.innerText = nextEventHour !== null ? `Свет включат в ${timeString}` : 'Ожидаем график';
         statusTextEl.innerText = 'Включение через:';
         timerBox.style.border = "2px solid #ffd52d";
     } else {
-        nextTextEl.innerText = nextEventHour !== null ? `Свет выключат в ${timeString}` : 'Більше відключень не буде';
+        nextTextEl.innerText = nextEventHour !== null ? `Свет выключат в ${timeString}` : 'Сегодня отключений не будет!';
         statusTextEl.innerText = 'Отключение через:';
         timerBox.style.border = "2px solid #4dd58e";
     }
