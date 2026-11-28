@@ -58,7 +58,7 @@ function findGroupData(obj) {
     return null;
 }
 
-// 2. Отрисовка графика (24 часа) — принимает тип дня
+// 2. Отрисовка графика (24 часа)
 function renderGraph(dayType = 'today', allDayOn = false) {
     const gridId = dayType === 'today' ? 'scheduleGrid' : 'scheduleGridTomorrow';
     const grid = document.getElementById(gridId);
@@ -68,24 +68,28 @@ function renderGraph(dayType = 'today', allDayOn = false) {
 
     const dataSource = dayType === 'today' ? scheduleDataToday : scheduleDataTomorrow;
 
-    for (let i = 1; i <= 24; i++) {
+    // Запускаем цикл от 0 до 23 (для отображения часов 00, 01 ... 23)
+    for (let i = 0; i < 24; i++) {
         const el = document.createElement('div');
         el.className = 'scale_hours_el';
 
         const info = document.createElement('div');
         info.className = 'hour_info';
         const infoSpan = document.createElement('span');
-        infoSpan.innerText = (i === 24 ? '00' : i.toString().padStart(2, '0'));
+        
+        // Отображаем правильный час (от 00 до 23)
+        infoSpan.innerText = i.toString().padStart(2, '0');
         info.appendChild(infoSpan);
 
         const status = document.createElement('div');
         status.className = 'hour_status';
 
         if (allDayOn || !dataSource) {
-            // Если данных нет — рисуем серые часы (света нет / неизвестно)
             status.style.backgroundColor = '#243b47';
         } else {
-            const hourStatus = dataSource[i.toString()];
+            // В JSON ключ 1 — это 00:00-01:00. Поэтому берем i + 1
+            const hourStatus = dataSource[(i + 1).toString()];
+            
             if (hourStatus === 'yes') {
                 status.classList.add('hour_active');
             } else if (hourStatus === 'first') {
