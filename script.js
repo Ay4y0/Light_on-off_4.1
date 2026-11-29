@@ -207,3 +207,38 @@ function updateCountdown(targetDate) {
 // Запуск
 fetchSchedule();
 setInterval(fetchSchedule, 10 * 60 * 1000);
+
+// 5. Логика статуса тревог
+async function fetchAlertsStatus() {
+    try {
+        // Добавляем ?t=..., чтобы браузер не кешировал файл
+        const response = await fetch('alerts-status.json?t=' + Date.now());
+        if (!response.ok) return; 
+        const data = await response.json();
+        
+        const kyivEl = document.getElementById('alertKyiv');
+        const borshchahivkaEl = document.getElementById('alertBorshchahivka');
+
+        // Логика для Киева: есть тревога - красный, нет - зеленый
+        kyivEl.className = 'alert-indicator' + (data.kyiv ? ' red' : '');
+
+        // Логика для Борщаговки: 
+        // Прямая тревога в Бучанском районе - красный. 
+        // Тревога в области - желтый. 
+        // Нет ничего - зеленый.
+        if (data.bucha) {
+            borshchahivkaEl.className = 'alert-indicator red';
+        } else if (data.oblast) {
+            borshchahivkaEl.className = 'alert-indicator yellow';
+        } else {
+            borshchahivkaEl.className = 'alert-indicator';
+        }
+
+    } catch (error) {
+        console.error('Ошибка чтения статуса тревог:', error);
+    }
+}
+
+// Запускаем проверку сразу и обновляем раз в минуту
+fetchAlertsStatus();
+setInterval(fetchAlertsStatus, 60000);
