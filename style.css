@@ -257,3 +257,38 @@ body.dark header {
     .hour_info span { font-size: 10px; }
     .hour_status { height: 30px; }
 }
+
+/* Статус тревог */
+.alert-status-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0 auto 40px;
+    max-width: 400px;
+}
+
+.alert-status-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1e333d;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 16px;
+}
+
+.alert-indicator {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background-color: #4dd58e; /* Зеленый по умолчанию */
+    transition: background-color 0.3s;
+}
+
+/* Цвета тревог */
+.alert-indicator.yellow {
+    background-color: #ffd52d;
+}
+.alert-indicator.red {
+    background-color: #ff4d4d;
+}
