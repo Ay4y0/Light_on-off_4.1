@@ -108,7 +108,7 @@ body.dark header {
 .ch_timer_wrap {
     display: flex;
     justify-content: center;
-    margin-bottom: 50px;
+    margin-bottom: 20px;
 }
 
 .ch_timer {
@@ -258,18 +258,25 @@ body.dark header {
     .hour_status { height: 30px; }
 }
 
-/* Статус тревог */
+/* Статус тревог в одну строку */
 .alert-status-wrap {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: wrap; /* На случай, если на телефоне не влезет в одну строку */
     justify-content: center;
-    gap: 20px;
-    margin: 20px 0 40px;
+    align-items: center;
+    gap: 20px; /* Расстояние между элементами */
+    margin: 0 0 30px 0; /* Отступ снизу до "График на сегодня" */
+    font-size: 16px;
+    color: #89a0a8;
 }
 
-.alert-status-wrap .periods_items span i {
-    display: inline-block;
-    transition: background-color 0.3s;
+/* Если на телефонах будет слишком широко, уменьшаем отступ */
+@media (max-width: 768px) {
+    .alert-status-wrap {
+        gap: 10px;
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
 }
 
 /* Цвета тревог */
