@@ -261,27 +261,14 @@ body.dark header {
 /* Статус тревог */
 .alert-status-wrap {
     display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin: 0 auto 40px;
-    max-width: 400px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin: 20px 0 40px;
 }
 
-.alert-status-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: #1e333d;
-    padding: 12px 20px;
-    border-radius: 12px;
-    font-size: 16px;
-}
-
-.alert-indicator {
-    width: 24px;
-    height: 24px;
-    border-radius: 6px;
-    background-color: #4dd58e; /* Зеленый по умолчанию */
+.alert-status-wrap .periods_items span i {
+    display: inline-block;
     transition: background-color 0.3s;
 }
 
