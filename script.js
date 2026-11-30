@@ -237,3 +237,8 @@ async function fetchAlertsStatus() {
         console.error('Ошибка чтения статуса тревог:', error);
     }
 }
+// Запуск после загрузки страницы
+document.addEventListener('DOMContentLoaded', () => {
+    fetchAlertsStatus();
+    setInterval(fetchAlertsStatus, 60000);
+});
