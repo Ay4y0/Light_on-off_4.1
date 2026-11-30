@@ -1,20 +1,5 @@
 {
-  "bucha_raw": {
-    "id": 336975,
-    "location_title": "Бучанський район",
-    "location_type": "raion",
-    "started_at": "2026-11-30T13:48:42.816Z",
-    "finished_at": null,
-    "updated_at": "2026-11-30T13:48:45.870Z",
-    "alert_type": "air_raid",
-    "location_oblast": "Київська область",
-    "location_uid": "75",
-    "notes": null,
-    "country": null,
-    "alert_level": "yellow",
-    "location_title_en": "Bucha district raion",
-    "location_oblast_uid": 75
-  },
-  "kyiv_raw": null,
-  "updated": "2026-11-30T15:00:18.552Z"
+  "kyiv": "none",
+  "bucha": "yellow",
+  "updated": "2026-11-30T15:03:25.873Z"
 }
