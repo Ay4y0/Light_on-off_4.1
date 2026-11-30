@@ -13,23 +13,26 @@ async function fetchAlerts() {
         const data = await response.json();
         
         const alerts = data.alerts || data;
-        let buchaRaw = null;
-        let kyivRaw = null;
+        
+        let kyivLevel = "none";
+        let buchaLevel = "none";
         
         if (Array.isArray(alerts)) {
-            // Ищем Бучанский район и Киев. Сохраняем ВЕСЬ объект целиком.
-            buchaRaw = alerts.find(a => a.location_title === 'Бучанський район') || null;
-            kyivRaw = alerts.find(a => a.location_title === 'м. Київ') || null;
+            const kyivAlert = alerts.find(a => a.location_title === 'м. Київ');
+            if (kyivAlert) kyivLevel = kyivAlert.alert_level;
+
+            const buchaAlert = alerts.find(a => a.location_title === 'Бучанський район');
+            if (buchaAlert) buchaLevel = buchaAlert.alert_level;
         }
         
         const status = { 
-            bucha_raw: buchaRaw,
-            kyiv_raw: kyivRaw,
+            kyiv: kyivLevel, 
+            bucha: buchaLevel, 
             updated: new Date().toISOString() 
         };
         
         fs.writeFileSync('alerts-status.json', JSON.stringify(status, null, 2));
-        console.log('Дамп данных сохранен');
+        console.log('Данные обновлены:', status);
     } catch (e) {
         console.error('Ошибка:', e);
     }
