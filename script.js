@@ -218,19 +218,17 @@ async function fetchAlertsStatus() {
         const kyivEl = document.getElementById('alertKyiv');
         const borshchahivkaEl = document.getElementById('alertBorshchahivka');
 
-        // Функция для выбора цвета
+        // Функция для выбора цвета на основе текста от API
         const getColor = (level) => {
-            if (level >= 3) return '#ff4d4d'; // Красный (ракеты)
-            if (level === 2) return '#ffd52d'; // Желтый (дроны)
-            return '#4dd58e'; // Зеленый (тихо)
+            if (level === 'red') return '#ff4d4d';    // Ракетная опасность
+            if (level === 'yellow') return '#ffd52d'; // Дроновая опасность
+            return '#4dd58e';                         // Зеленый (тревоги нет)
         };
 
-        // Красим Киев
         if (data.kyiv !== undefined) {
             kyivEl.style.backgroundColor = getColor(data.kyiv);
         }
 
-        // Красим Борщаговку (Бучанский р-н)
         if (data.bucha !== undefined) {
             borshchahivkaEl.style.backgroundColor = getColor(data.bucha);
         }
@@ -239,10 +237,3 @@ async function fetchAlertsStatus() {
         console.error('Ошибка чтения статуса тревог:', error);
     }
 }
-
-fetchAlertsStatus();
-setInterval(fetchAlertsStatus, 60000);
-
-// Запускаем проверку сразу и обновляем раз в минуту
-fetchAlertsStatus();
-setInterval(fetchAlertsStatus, 60000);
