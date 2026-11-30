@@ -13,19 +13,27 @@ async function fetchAlerts() {
         const data = await response.json();
         
         const alerts = data.alerts || data;
-        let rawTitles = [];
+        
+        // По умолчанию тревоги нет (0)
+        let kyivLevel = 0;
+        let buchaLevel = 0;
         
         if (Array.isArray(alerts)) {
-            rawTitles = alerts.map(alert => alert.location_title);
+            alerts.forEach(alert => {
+                // Если нашли Киев, берем его уровень тревоги
+                if (alert.location_title === 'м. Київ') {
+                    kyivLevel = Math.max(kyivLevel, alert.alert_level);
+                }
+                // Если нашли Бучанский район, берем его уровень
+                if (alert.location_title === 'Бучанський район') {
+                    buchaLevel = Math.max(buchaLevel, alert.alert_level);
+                }
+            });
         }
         
-        // Ищем только Киев и Бучанский район
-        const isKyiv = rawTitles.includes('м. Київ');
-        const isBucha = rawTitles.includes('Бучанський район');
-        
         const status = { 
-            kyiv: isKyiv, 
-            bucha: isBucha, 
+            kyiv: kyivLevel, 
+            bucha: buchaLevel, 
             updated: new Date().toISOString() 
         };
         
