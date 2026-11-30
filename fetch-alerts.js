@@ -12,25 +12,25 @@ async function fetchAlerts() {
         if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
         const data = await response.json();
         
-        // Достаем массив тревог
         const alerts = data.alerts || data;
         let rawTitles = [];
         
         if (Array.isArray(alerts)) {
-            // Собираем все названия, которые сейчас в тревоге
             rawTitles = alerts.map(alert => alert.location_title);
         }
         
+        // Ищем только Киев и Бучанский район
+        const isKyiv = rawTitles.includes('м. Київ');
+        const isBucha = rawTitles.includes('Бучанський район');
+        
         const status = { 
-            kyiv: false, 
-            bucha: false, 
-            oblast: false, 
-            raw_titles: rawTitles, // Сохраняем сырые названия для проверки
+            kyiv: isKyiv, 
+            bucha: isBucha, 
             updated: new Date().toISOString() 
         };
         
         fs.writeFileSync('alerts-status.json', JSON.stringify(status, null, 2));
-        console.log('Данные обновлены. Найдено тревог:', rawTitles.length);
+        console.log('Данные обновлены:', status);
     } catch (e) {
         console.error('Ошибка:', e);
     }
