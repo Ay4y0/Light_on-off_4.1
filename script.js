@@ -218,16 +218,21 @@ async function fetchAlertsStatus() {
         const kyivEl = document.getElementById('alertKyiv');
         const borshchahivkaEl = document.getElementById('alertBorshchahivka');
 
-        // Киев: тревога - красный, тихо - зеленый
-        kyivEl.style.backgroundColor = data.kyiv ? '#ff4d4d' : '#4dd58e';
+        // Функция для выбора цвета
+        const getColor = (level) => {
+            if (level >= 3) return '#ff4d4d'; // Красный (ракеты)
+            if (level === 2) return '#ffd52d'; // Желтый (дроны)
+            return '#4dd58e'; // Зеленый (тихо)
+        };
 
-        // Борщаговка: тревога в Бучанском р-не - красный, тревога в области - желтый, тихо - зеленый
-        if (data.bucha) {
-            borshchahivkaEl.style.backgroundColor = '#ff4d4d';
-        } else if (data.oblast) {
-            borshchahivkaEl.style.backgroundColor = '#ffd52d';
-        } else {
-            borshchahivkaEl.style.backgroundColor = '#4dd58e';
+        // Красим Киев
+        if (data.kyiv !== undefined) {
+            kyivEl.style.backgroundColor = getColor(data.kyiv);
+        }
+
+        // Красим Борщаговку (Бучанский р-н)
+        if (data.bucha !== undefined) {
+            borshchahivkaEl.style.backgroundColor = getColor(data.bucha);
         }
 
     } catch (error) {
