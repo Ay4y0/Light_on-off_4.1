@@ -212,7 +212,7 @@ setInterval(fetchSchedule, 10 * 60 * 1000);
 async function fetchAlertsStatus() {
     const TOKEN = 'b6277cd39e1e6b423654fe736a2d33254551033dab2203';
     const API_URL = 'https://api.alerts.in.ua/v1/alerts/active.json';
-    const proxyUrl = 'https://api.allorigins.win/raw?url=';
+    const proxyUrl = 'https://corsproxy.io/?url=';
 
     try {
         const response = await fetch(proxyUrl + encodeURIComponent(API_URL), {
