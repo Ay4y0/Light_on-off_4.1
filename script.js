@@ -204,56 +204,6 @@ function updateCountdown(targetDate) {
     document.getElementById('timerSeconds').innerText = seconds.toString().padStart(2, '0');
 }
 
-// Запуск
+// Запуск графиков
 fetchSchedule();
 setInterval(fetchSchedule, 10 * 60 * 1000);
-
-// Прямой запрос к API тревог
-async function fetchAlertsStatus() {
-    const TOKEN = 'b6277cd39e1e6b423654fe736a2d33254551033dab2203';
-    const API_URL = 'https://api.alerts.in.ua/v1/alerts/active.json';
-    const proxyUrl = 'https://proxy.cors.dev/';
-
-    try {
-        const response = await fetch(proxyUrl + encodeURIComponent(API_URL), {
-            headers: { 'Authorization': `Bearer ${TOKEN}` }
-        });
-        
-        if (!response.ok) throw new Error('Ошибка сети');
-        const data = await response.json();
-        
-        const alerts = data.alerts || data;
-        
-        let kyivLevel = "none";
-        let buchaLevel = "none";
-        
-        if (Array.isArray(alerts)) {
-            const kyivAlert = alerts.find(a => a.location_title === 'м. Київ');
-            if (kyivAlert) kyivLevel = kyivAlert.alert_level;
-
-            const buchaAlert = alerts.find(a => a.location_title === 'Бучанський район');
-            if (buchaAlert) buchaLevel = buchaAlert.alert_level;
-        }
-        
-        const kyivEl = document.getElementById('alertKyiv');
-        const borshchahivkaEl = document.getElementById('alertBorshchahivka');
-
-        const getColor = (level) => {
-            if (level === 'red') return '#ff4d4d';
-            if (level === 'yellow') return '#ffd52d';
-            return '#4dd58e';
-        };
-
-        if (kyivEl) kyivEl.style.backgroundColor = getColor(kyivLevel);
-        if (borshchahivkaEl) borshchahivkaEl.style.backgroundColor = getColor(buchaLevel);
-
-    } catch (error) {
-        console.error('Ошибка чтения статуса тревог:', error);
-    }
-}
-
-// Запуск после загрузки страницы
-document.addEventListener('DOMContentLoaded', () => {
-    fetchAlertsStatus();
-    setInterval(fetchAlertsStatus, 60000);
-});
