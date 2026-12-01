@@ -208,35 +208,50 @@ function updateCountdown(targetDate) {
 fetchSchedule();
 setInterval(fetchSchedule, 10 * 60 * 1000);
 
-// 5. Логика статуса тревог
+// Прямой запрос к API тревог
 async function fetchAlertsStatus() {
+    const TOKEN = 'b6277cd39e1e6b423654fe736a2d33254551033dab2203';
+    const API_URL = 'https://api.alerts.in.ua/v1/alerts/active.json';
+    const proxyUrl = 'https://api.allorigins.win/raw?url=';
+
     try {
-        const response = await fetch('alerts-status.json?t=' + Date.now());
-        if (!response.ok) return; 
+        const response = await fetch(proxyUrl + encodeURIComponent(API_URL), {
+            headers: { 'Authorization': `Bearer ${TOKEN}` }
+        });
+        
+        if (!response.ok) throw new Error('Ошибка сети');
         const data = await response.json();
+        
+        const alerts = data.alerts || data;
+        
+        let kyivLevel = "none";
+        let buchaLevel = "none";
+        
+        if (Array.isArray(alerts)) {
+            const kyivAlert = alerts.find(a => a.location_title === 'м. Київ');
+            if (kyivAlert) kyivLevel = kyivAlert.alert_level;
+
+            const buchaAlert = alerts.find(a => a.location_title === 'Бучанський район');
+            if (buchaAlert) buchaLevel = buchaAlert.alert_level;
+        }
         
         const kyivEl = document.getElementById('alertKyiv');
         const borshchahivkaEl = document.getElementById('alertBorshchahivka');
 
-        // Функция для выбора цвета на основе текста от API
         const getColor = (level) => {
-            if (level === 'red') return '#ff4d4d';    // Ракетная опасность
-            if (level === 'yellow') return '#ffd52d'; // Дроновая опасность
-            return '#4dd58e';                         // Зеленый (тревоги нет)
+            if (level === 'red') return '#ff4d4d';
+            if (level === 'yellow') return '#ffd52d';
+            return '#4dd58e';
         };
 
-        if (data.kyiv !== undefined) {
-            kyivEl.style.backgroundColor = getColor(data.kyiv);
-        }
-
-        if (data.bucha !== undefined) {
-            borshchahivkaEl.style.backgroundColor = getColor(data.bucha);
-        }
+        if (kyivEl) kyivEl.style.backgroundColor = getColor(kyivLevel);
+        if (borshchahivkaEl) borshchahivkaEl.style.backgroundColor = getColor(buchaLevel);
 
     } catch (error) {
         console.error('Ошибка чтения статуса тревог:', error);
     }
 }
+
 // Запуск после загрузки страницы
 document.addEventListener('DOMContentLoaded', () => {
     fetchAlertsStatus();
