@@ -9,6 +9,7 @@ let timerInterval = null;
 async function fetchSchedule() {
     try {
         const response = await fetch(API_URL);
+        if (!response.ok) throw new Error('Network response was not ok');
         const data = await response.json();
 
         const fact = data.fact;
@@ -19,7 +20,6 @@ async function fetchSchedule() {
             return;
         }
 
-        // Ключи-таймстемпы, отсортированные по возрастанию
         const timestamps = Object.keys(fact.data).map(Number).sort((a, b) => a - b);
         const todayTs = Number(fact.today);
         const tomorrowTs = timestamps.find(ts => ts > todayTs);
@@ -41,7 +41,9 @@ async function fetchSchedule() {
         }
     } catch (error) {
         console.error('Ошибка загрузки:', error);
-        document.getElementById('timerStatusText').innerText = 'Ошибка сети';
+        document.getElementById('timerStatusText').innerText = 'Ошибка сети (повтор...)';
+        // Если ошибка - пробуем еще раз через 5 секунд
+        setTimeout(fetchSchedule, 5000);
     }
 }
 
@@ -206,4 +208,4 @@ function updateCountdown(targetDate) {
 
 // Запуск графиков
 fetchSchedule();
-setInterval(fetchSchedule, 10 * 60 * 1000);
+setInterval(fetchSchedule, 20 * 60 * 1000);
