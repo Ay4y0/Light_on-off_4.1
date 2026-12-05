@@ -208,4 +208,4 @@ function updateCountdown(targetDate) {
 
 // Запуск графиков
 fetchSchedule();
-setInterval(fetchSchedule, 20 * 60 * 1000);
+setInterval(fetchSchedule, 2 * 60 * 1000);
