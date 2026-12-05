@@ -1,5 +1,5 @@
 // Берем данные из ОРИГИНАЛЬНОГО репозитория автора (Baskerville42)
-const API_URL = 'https://raw.githubusercontent.com/Baskerville42/outage-data-ua/main/data/kyiv-region.json?t=' + Date.now();
+const API_URL = 'https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/kyiv-region.json?t=' + Date.now();
 
 let scheduleDataToday = null;
 let scheduleDataTomorrow = null;
